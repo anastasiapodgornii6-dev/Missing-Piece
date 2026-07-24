@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MN8VKJ22DN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-MN8VKJ22DN');
+</script>
+<meta charset="UTF-8">
+
+<title>Door</title>
+
+
+<style>
+
+
+* {
+    box-sizing:border-box;
+}
+
+
+
+body {
+
+    margin:0;
+
+    height:100vh;
+
+    overflow:hidden;
+
+    background:#111;
+
+    font-family:"Courier New", monospace;
+
+}
+
+
+
+/* сообщение для телефона */
+
+.mobile-warning {
+
+    display:none;
+
+}
+
+
+
+@media(max-width:900px){
+
+
+.scene {
+
+    display:none;
+
+}
+
+
+.mobile-warning {
+
+    display:flex;
+
+    height:100vh;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    color:white;
+
+    font-size:18px;
+
+    padding:30px;
+
+}
+
+
+}
+
+
+
+
+
+/* вся сцена */
+
+.scene {
+
+
+    width:100vw;
+
+    height:100vh;
+
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+
+}
+
+
+
+
+
+/* область двери */
+
+.door-area {
+
+
+    position:relative;
+
+
+     height:81vh;
+
+     width:21vw;
+
+
+    aspect-ratio:70/100;
+
+
+}
+
+
+
+
+
+/* дверь */
+
+.door {
+
+
+    position:absolute;
+
+
+    width:105%;
+
+    height:105%;
+
+
+    object-fit:cover;
+
+
+    cursor:pointer;
+
+
+    transform-origin:left center;
+
+
+    transition:1.7s cubic-bezier(.2,.8,.2,1);
+
+
+
+    box-shadow:
+
+    0 20px 50px rgba(0,0,0,.6);
+
+
+}
+
+
+
+
+/* открытие */
+
+.door.open {
+
+
+    transform:
+
+    perspective(900px)
+
+    rotateY(-100deg);
+
+
+}
+
+
+
+
+
+/* текст */
+
+.text {
+
+
+    position:absolute;
+
+
+    top:-60px;
+
+
+    width:100%;
+
+
+    text-align:center;
+
+
+    color:white;
+
+
+    font-size:24px;
+
+
+    line-height:1.5;
+
+
+    z-index:5;
+
+
+}
+
+
+
+
+
+/* посылка */
+
+.box {
+
+
+    position:absolute;
+
+
+    bottom:8%;
+
+
+    left:50%;
+
+
+    transform:translateX(-50%) translateY(12%);
+
+
+
+    height:85vh;
+
+     width:21vw;
+
+
+
+    background:
+
+
+    linear-gradient(
+
+    90deg,
+
+    #d8c2a5,
+
+    #d8c2a5,
+
+    #d8c2a5
+
+    );
+
+
+
+    border:5px solid #4b2913;
+
+
+
+    display:none;
+
+
+
+    justify-content:center;
+
+    align-items:last baseline;
+
+
+
+    font-size:105px;
+
+
+    cursor:pointer;
+
+
+
+    box-shadow:
+
+    0 20px 30px rgba(0,0,0,.5);
+
+
+
+    
+
+
+}
+
+
+
+
+@keyframes appear {
+
+
+from {
+
+
+    opacity:0;
+
+    transform:
+
+    translateX(-50%)
+
+    translateY(40px);
+
+
+}
+
+
+to {
+
+
+    opacity:1;
+
+    transform:
+
+    translateX(-50%)
+
+    translateY(0);
+
+
+}
+
+
+}
+
+
+
+
+
+/* окно пароля */
+
+.password {
+
+
+    position:absolute;
+
+
+
+    width:350px;
+
+
+
+    padding:35px;
+
+
+
+    background:#fffdf7;
+
+
+
+    left:50%;
+
+    top:50%;
+
+
+
+    transform:translate(-50%,-50%);
+
+
+
+    text-align:center;
+
+
+
+    box-shadow:
+
+    0 20px 50px rgba(0,0,0,.5);
+
+
+
+    display:none;
+
+
+    z-index:20;
+
+
+
+}
+
+
+
+
+.password h3 {
+
+    margin-top:0;
+
+}
+
+
+
+
+
+input {
+
+
+    width:150px;
+
+
+    padding:10px;
+
+
+    font-size:20px;
+
+
+    text-align:center;
+
+
+    font-family:inherit;
+
+
+}
+
+
+
+
+
+button {
+
+
+    padding:12px 30px;
+
+
+    background:#2d2320;
+
+
+    color:white;
+
+
+    border:none;
+
+
+    font-family:inherit;
+
+
+    cursor:pointer;
+
+
+}
+
+
+
+
+
+button:hover {
+
+
+    transform:scale(1.05);
+
+
+}
+
+
+
+
+
+.message {
+
+
+    margin-top:20px;
+
+
+    font-size:15px;
+
+
+}
+
+
+
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="mobile-warning">
+
+    This experience needs a bigger screen ♡
+<br>
+Open it on a computer
+
+</div>
+
+
+
+
+
+<div class="scene">
+
+
+
+<div class="door-area">
+
+
+
+<div class="text" id="text">
+
+Open it.
+
+</div>
+
+
+
+
+<img 
+class="door"
+src="door.jfif"
+onclick="openDoor()"
+>
+
+
+
+
+<div class="box" onclick="showPassword()">
+
+📦
+
+</div>
+
+
+
+
+<div class="password" id="password">
+
+
+<h3>🔒 The package is locked</h3>
+
+
+<p>
+
+The code was hidden somewhere before.<br>
+Did you notice the small details?
+<br><br>
+Enter the code:
+
+</p>
+
+
+
+<input id="code" maxlength="6">
+
+
+
+<br><br>
+
+
+
+<button onclick="checkCode()">
+
+Unlock
+
+</button>
+
+
+
+
+<div class="message" id="message"></div>
+
+
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<script>
+
+
+
+function openDoor(){
+
+
+document.querySelector(".door")
+
+.classList.add("open");
+
+
+
+document.getElementById("text")
+
+.innerHTML=
+
+"Something is waiting inside...";
+
+
+
+setTimeout(()=>{
+
+
+document.querySelector(".box")
+
+.style.display="flex";
+
+
+},1500);
+
+
+
+}
+
+
+
+
+
+function showPassword(){
+
+
+document.getElementById("password")
+
+.style.display="block";
+
+
+}
+
+
+
+
+
+function checkCode(){
+
+
+let code=document.getElementById("code").value;
+
+
+
+if(code==="1628"){
+
+
+document.getElementById("message")
+
+.innerHTML=
+
+"✨ The package is unlocked!<br>The next chapter begins...";
+
+
+setTimeout(()=>{
+
+    window.location.href="baloon.html";
+
+},2000);
+
+
+}
+
+else{
+
+
+document.getElementById("message")
+
+.innerHTML=
+
+"❌ Wrong code.";
+
+
+}
+
+
+}
+
+
+
+</script>
+
+
+
+</body>
+
+</html>

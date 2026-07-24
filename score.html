@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MN8VKJ22DN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-MN8VKJ22DN');
+</script>
+<meta charset="UTF-8">
+<title>About You</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+
+    background:#111;
+
+    font-family:"Courier New", monospace;
+
+    color:#2b2b2b;
+
+}
+
+
+/* страница квеста */
+
+.quest-page {
+
+    width:100vw;
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+}
+
+
+
+/* лист бумаги */
+
+.container {
+
+    width:520px;
+
+    background:#fffdf7;
+
+    padding:40px;
+
+    box-shadow:
+    0 20px 50px rgba(0,0,0,.4);
+
+    position:relative;
+
+}
+
+
+/* скотч сверху */
+
+.container::before {
+
+    content:"";
+
+    position:absolute;
+
+    top:-12px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:80px;
+    height:25px;
+
+    background:#d8d2c5;
+
+    opacity:.8;
+
+}
+
+
+
+/* заголовок */
+
+h2 {
+
+    text-align:center;
+
+    margin-top:5px;
+
+    font-size:25px;
+
+}
+
+
+
+/* описание */
+
+.subtitle {
+
+    text-align:center;
+
+    font-size:13px;
+
+    line-height:1.5;
+
+    margin-bottom:30px;
+
+}
+
+
+
+/* вопросы */
+
+.question {
+
+    margin:14px 0;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    font-size:13px;
+
+}
+
+
+
+/* убираем стрелки */
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+
+    -webkit-appearance:none;
+
+    margin:0;
+
+}
+
+
+input[type=number] {
+
+    -moz-appearance:textfield;
+
+}
+
+
+
+/* поле ответа */
+
+input {
+
+    width:55px;
+
+    border:none;
+
+    border-bottom:2px solid #555;
+
+    background:transparent;
+
+    outline:none;
+
+    text-align:center;
+
+    font-family:"Courier New", monospace;
+
+    font-size:16px;
+
+}
+
+
+
+/* кнопки */
+
+button {
+
+    margin-top:25px;
+
+    width:100%;
+
+    padding:12px;
+
+
+    background:#2d2320;
+
+    color:white;
+
+    border:none;
+
+
+    font-family:"Courier New", monospace;
+
+    cursor:pointer;
+
+}
+
+
+
+/* эффект наведения */
+
+button:hover {
+
+    opacity:.85;
+
+}
+
+
+
+/* кнопка продолжить */
+
+#nextBtn {
+
+    display:none;
+
+    background:#5d554f;
+
+}
+
+
+
+/* сообщение */
+
+#result {
+
+    margin-top:20px;
+
+    text-align:center;
+
+    font-size:13px;
+
+    line-height:1.5;
+
+}
+
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="quest-page">
+
+
+<div class="container">
+
+
+<h2>A little page about you...</h2>
+
+
+<p class="subtitle">
+
+Answer 10 questions honestly.<br>
+
+Give each answer a number from 1 to 100.
+
+</p>
+
+
+
+<div class="question">
+How honest are you with yourself?
+<input type="number" id="q1">
+</div>
+
+
+<div class="question">
+How curious are you about the world around you?
+<input type="number" id="q2">
+</div>
+
+
+<div class="question">
+How brave are you when facing something unknown?
+<input type="number" id="q3">
+</div>
+
+
+<div class="question">
+How kind are you to people who need help?
+<input type="number" id="q4">
+</div>
+
+
+<div class="question">
+How much can people trust you?
+<input type="number" id="q5">
+</div>
+
+
+<div class="question">
+How well do you notice small details?
+<input type="number" id="q6">
+</div>
+
+
+<div class="question">
+How patient are you when things don't go as planned?
+<input type="number" id="q7">
+</div>
+
+
+<div class="question">
+How good are you at understanding other people's feelings?
+<input type="number" id="q8">
+</div>
+
+
+<div class="question">
+How well do you remember little moments?
+<input type="number" id="q9">
+</div>
+
+
+<div class="question">
+How ready are you to discover what comes next?
+<input type="number" id="q10">
+</div>
+
+
+
+<button onclick="checkAnswers()">
+Check my answers
+</button>
+
+
+
+<p id="result"></p>
+
+
+
+<button id="nextBtn" onclick="goNext()">
+Continue →
+</button>
+
+
+
+</div>
+
+
+</div>
+
+
+
+<script>
+
+
+function checkAnswers() {
+
+
+    let sum = 0;
+
+
+    for(let i = 1; i <= 10; i++){
+
+
+        let value = Number(
+            document.getElementById("q" + i).value
+        );
+
+
+        if(value < 1 || value > 100 || isNaN(value)){
+
+
+            document.getElementById("result").innerText =
+            "Please answer every question from 1 to 100.";
+
+
+            return;
+
+        }
+
+
+        sum += value;
+
+
+    }
+
+
+
+    let average = sum / 10;
+
+
+
+    if(average >= 78){
+
+
+        document.getElementById("result").innerText =
+        "The page accepts your answers. The next page is waiting for you. 📖";
+
+
+        document.getElementById("nextBtn").style.display="block";
+
+
+    }
+
+
+    else{
+
+
+        document.getElementById("result").innerText =
+        "This page doesn't believe you yet... Maybe you judged yourself too harshly. Try again.";
+
+
+        document.getElementById("nextBtn").style.display="none";
+
+
+    }
+
+
+}
+
+
+
+
+function goNext(){
+
+
+    window.location.href="letter.html";
+
+
+}
+
+
+</script>
+
+
+
+</body>
+</html>

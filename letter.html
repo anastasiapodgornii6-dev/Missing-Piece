@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>A Special Letter</title>
+
+
+<!-- Google Analytics -->
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MN8VKJ22DN"></script>
+
+<script>
+
+window.dataLayer = window.dataLayer || [];
+
+function gtag(){
+
+dataLayer.push(arguments);
+
+}
+
+gtag('js', new Date());
+
+gtag('config', 'G-MN8VKJ22DN');
+
+</script>
+
+
+
+<style>
+
+
+* {
+
+box-sizing:border-box;
+
+}
+
+
+
+body {
+
+margin:0;
+
+height:100vh;
+
+overflow:hidden;
+
+background:#111;
+
+font-family:"Courier New", monospace;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+
+
+
+.scene {
+
+display:flex;
+
+align-items:center;
+
+gap:40px;
+
+}
+
+
+
+
+/* контейнер */
+
+.letter-container {
+
+perspective:1400px;
+
+}
+
+
+
+/* письмо */
+
+.letter {
+
+
+width:560px;
+
+height:680px;
+
+position:relative;
+
+transform-style:preserve-3d;
+
+transition:1.2s;
+
+
+}
+
+
+
+.letter.rotate {
+
+transform:rotateY(180deg);
+
+}
+
+
+
+
+.front,
+.back {
+
+
+position:absolute;
+
+width:100%;
+
+height:100%;
+
+
+background:#fffdf7;
+
+
+padding:35px 40px;
+
+
+box-shadow:
+
+0 20px 50px rgba(0,0,0,.5);
+
+
+
+backface-visibility:hidden;
+
+
+overflow:hidden;
+
+
+}
+
+
+
+
+/* рамка */
+
+
+.front::before,
+.back::before {
+
+
+content:"";
+
+position:absolute;
+
+inset:15px;
+
+border:1px solid #d8cbb8;
+
+pointer-events:none;
+
+
+}
+
+
+
+
+/* задняя сторона */
+
+
+.back {
+
+transform:rotateY(180deg);
+
+}
+
+
+
+
+
+/* скотч */
+
+
+.letter::after { content:""; position:absolute; width:90px; height:25px; background:#e5d5b8; top:-12px; left:50%; transform: translateX(-50%) rotate(-4deg); opacity:.85; }
+
+
+
+
+
+.title {
+
+
+text-align:center;
+
+
+font-size:25px;
+
+
+color:#2d2320;
+
+
+margin-bottom:20px;
+
+
+position:relative;
+
+
+}
+
+
+
+
+.text {
+
+
+font-size:13px;
+
+
+line-height:1.45;
+
+
+color:#333;
+
+
+position:relative;
+
+
+}
+
+
+
+
+
+.signature {
+
+
+margin-top:20px;
+
+
+text-align:right;
+
+
+font-size:15px;
+
+
+font-style:italic;
+
+
+color:#5d554f;
+
+
+}
+
+
+
+
+.date {
+
+
+text-align:center;
+
+
+margin-top:15px;
+
+
+font-size:12px;
+
+
+color:#8b8178;
+
+
+}
+
+
+
+
+
+/* кнопки */
+
+
+button,
+.continue-btn {
+
+
+padding:12px 30px;
+
+
+background:#e5d5b8;
+
+
+color:#3b3028;
+
+
+border:none;
+
+
+font-family:"Courier New", monospace;
+
+
+font-size:14px;
+
+
+border-radius:25px;
+
+
+cursor:pointer;
+
+
+text-decoration:none;
+
+
+box-shadow:
+
+0 8px 20px rgba(0,0,0,.2);
+
+
+transition:.3s;
+
+
+white-space:nowrap;
+
+
+}
+
+
+
+
+
+button:hover,
+.continue-btn:hover {
+
+
+transform:translateX(5px);
+
+
+background:#d8c39c;
+
+
+box-shadow:
+
+0 12px 25px rgba(0,0,0,.3);
+
+
+}
+
+
+
+
+#magnetBtn {
+
+
+display:none;
+
+
+}
+
+
+
+
+
+/* мобильная версия */
+
+
+@media(max-width:900px){
+
+
+body {
+
+overflow:auto;
+
+}
+
+
+
+.scene {
+
+
+flex-direction:column;
+
+gap:25px;
+
+
+}
+
+
+
+.letter {
+
+
+width:90vw;
+
+height:650px;
+
+
+}
+
+
+
+.front,
+.back {
+
+
+padding:30px;
+
+
+}
+
+
+
+.title {
+
+
+font-size:22px;
+
+
+}
+
+
+
+.text {
+
+
+font-size:12px;
+
+
+}
+
+
+}
+
+
+
+
+</style>
+
+
+</head>
+
+
+
+
+<body>
+
+
+
+
+<div class="scene">
+
+
+
+<div class="letter-container">
+
+
+
+<div class="letter" id="letter">
+
+
+
+
+
+<!-- FRONT -->
+
+<div class="front">
+
+
+<div class="title">
+
+Happy Birthday ✨
+
+</div>
+
+
+
+<div class="text">
+
+
+<br>
+
+
+Well, another year unlocked.
+Another level completed.
+
+<br><br>
+
+
+I hope this one comes with fewer bugs,
+more unexpected achievements,
+and definitely better rewards.
+(Because honestly, some updates take way too long to install 😬)
+
+<br><br>
+
+
+So, for this year, I wish you:
+
+<br><br>
+
+
+✨ moments that make you genuinely happy,
+not just "everything is fine" happy;
+
+<br><br>
+
+
+✨ people who understand your jokes,
+your silence, and your random thoughts;
+
+<br><br>
+
+
+✨ enough courage to try things that scare you a little;
+
+<br><br>
+
+
+✨ enough confidence to remember
+how much you can actually do;
+
+<br><br>
+
+
+✨ adventures that become your favorite memories;
+
+
+<br><br>
+
+
+✨ projects that work on the first try
+(or at least after fewer than 100 errors 😄);
+
+<br><br>
+
+✨ more victories, more discoveries,
+and more moments where you think:
+
+
+
+"Wow, I'm actually proud of myself."
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- BACK -->
+
+<div class="back">
+
+
+<div class="text">
+
+<br><br>
+
+I hope you never lose your curiosity.
+
+<br>
+
+
+The world needs people who don't just accept things as they are,
+but ask "why?" and "what if?" 🤔
+
+<br><br>
+
+
+And please remember to take breaks sometimes.
+Even the strongest computers need a restart. 😴
+
+<br><br>
+
+
+I hope this year brings you closer
+to everything you've been working for.
+May you find new places,
+meet amazing people,
+learn incredible things,
+and create something that makes you look back and say:
+
+"That was worth it." 😎
+
+<br><br>
+
+
+Stay the same person who can surprise others,
+but don't be afraid to become an even better version of yourself.
+I hope you always remember that there are people
+who are genuinely happy to see you succeed.
+
+I’m really glad to be one of those people who root for you 
+So share your wins more often... even the small ones. It’s always nice to see your stories.😉
+
+<br><br>
+
+
+Happy Birthday! 🎂
+
+<br><br>
+
+
+P.S. I hope your next level is legendary.
+
+
+</div>
+
+
+
+
+<div class="signature">
+
+Smile :)
+
+</div>
+
+
+
+<div class="date">
+
+26 July 2026
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<button id="turnBtn" onclick="turnLetter()">
+
+Turn the page →
+
+</button>
+
+
+
+
+<a href="magnet.html"
+class="continue-btn"
+id="magnetBtn">
+
+Continue →
+
+</a>
+
+
+
+
+
+<script>
+
+
+function turnLetter(){
+
+
+document
+.getElementById("letter")
+.classList.add("rotate");
+
+
+
+document
+.getElementById("turnBtn")
+.style.display="none";
+
+
+
+document
+.getElementById("magnetBtn")
+.style.display="block";
+
+
+}
+
+
+</script>
+
+
+
+
+</body>
+
+</html>

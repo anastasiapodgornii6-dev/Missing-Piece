@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MN8VKJ22DN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-MN8VKJ22DN');
+</script>
+<meta charset="UTF-8">
+<title>Courier Message</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #0f0f0f;
+
+    font-family: 'Courier New', monospace;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: white;
+}
+
+
+/* PHONE */
+
+.phone {
+
+    width: 390px;
+    height: 720px;
+
+    background: #1b1b1b;
+
+    border-radius: 35px;
+
+    border: 8px solid #333;
+
+    box-shadow:
+    0 0 50px rgba(255,255,255,0.12);
+
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+
+}
+
+
+
+/* HEADER */
+
+.header {
+
+    background: #242424;
+
+    padding: 20px;
+
+    text-align: center;
+
+    border-bottom: 1px solid #444;
+
+}
+
+
+.header h2 {
+
+    margin: 0;
+
+    font-size: 21px;
+
+}
+
+
+.header p {
+
+    margin: 5px 0 0;
+
+    color: #aaa;
+
+    font-size: 13px;
+
+}
+
+
+
+/* CHAT */
+
+
+.chat {
+
+    flex: 1;
+
+    padding: 20px;
+
+    overflow-y: auto;
+
+}
+
+
+
+.message {
+
+    max-width: 82%;
+
+    padding: 13px 16px;
+
+    margin-bottom: 15px;
+
+    border-radius: 18px;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    animation: appear .3s;
+
+}
+
+
+
+@keyframes appear {
+
+from {
+
+    opacity:0;
+
+    transform:translateY(10px);
+
+}
+
+to {
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+}
+
+
+
+.courier {
+
+    background:#333;
+
+    border-bottom-left-radius:5px;
+
+}
+
+
+
+.wg {
+
+    background:#586cff;
+
+    margin-left:auto;
+
+    border-bottom-right-radius:5px;
+
+}
+
+
+
+/* DATE */
+
+
+.date-divider {
+
+    width: fit-content;
+
+    margin: 20px auto;
+
+    padding: 6px 15px;
+
+    background: #333;
+
+    color: #aaa;
+
+    border-radius: 15px;
+
+    font-size: 12px;
+
+    text-align:center;
+
+}
+
+
+
+/* INPUT */
+
+
+.input-area {
+
+    background:#242424;
+
+    padding:15px;
+
+    display:flex;
+
+    gap:10px;
+
+}
+
+
+
+input {
+
+    flex:1;
+
+    padding:13px 16px;
+
+    border-radius:25px;
+
+    border:none;
+
+    outline:none;
+
+    font-family:'Courier New', monospace;
+
+    font-size:14px;
+
+}
+
+
+
+button {
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:50%;
+
+    border:none;
+
+    background:white;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+}
+
+
+button:hover {
+
+    transform:scale(1.05);
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+
+<div class="phone">
+
+
+<div class="header">
+
+<h2>📦 Courier</h2>
+
+<p>New messages</p>
+
+</div>
+
+
+
+<div class="chat" id="chat">
+
+
+
+<div class="message courier">
+Hello! This is your courier from the delivery service.
+I have a package for you 📦
+</div>
+
+
+<div class="message courier">
+Are you available to receive it today?
+</div>
+
+
+<div class="message wg">
+Hello! I won't be home today.
+Can we arrange the delivery for July 26?
+</div>
+
+
+<div class="message courier">
+Sure, no problem.
+</div>
+
+
+<div class="message courier">
+What time would be convenient for you?
+</div>
+
+
+<div class="message wg">
+Anytime after 12 PM works for me.
+</div>
+
+
+<div class="message courier">
+Great, I have scheduled the delivery for July 26.
+</div>
+
+
+<div class="message courier">
+The courier will leave the package at your door if you are not available.
+</div>
+
+
+<div class="message wg">
+Okay, thank you!
+</div>
+
+
+<div class="message courier">
+You're welcome 😊
+</div>
+
+
+<div class="date-divider">
+July 26
+</div>
+
+
+<div class="message courier">
+Hello!
+Your package has arrived 📦
+</div>
+
+
+<div class="message courier">
+I left it at your door.
+</div>
+
+
+<div class="message courier">
+Could you please confirm that you received it?
+</div></div>
+
+<div class="input-area">
+
+
+<input 
+id="messageInput"
+placeholder="Type a message..."
+>
+
+
+<button onclick="sendMessage()">
+➤
+</button>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+<script>
+
+
+function sendMessage(){
+
+
+let input = document.getElementById("messageInput");
+
+let text = input.value.trim();
+
+
+if(text === "") return;
+
+
+
+let chat = document.getElementById("chat");
+
+
+
+let message = document.createElement("div");
+
+message.className = "message wg";
+
+message.innerHTML = text;
+
+
+chat.appendChild(message);
+
+
+input.value="";
+
+
+chat.scrollTop = chat.scrollHeight;
+
+
+
+setTimeout(()=>{
+
+
+let received = document.createElement("div");
+
+received.className = "message courier";
+
+received.innerHTML = "Message received ✓";
+
+
+chat.appendChild(received);
+
+
+chat.scrollTop = chat.scrollHeight;
+
+
+
+setTimeout(()=>{
+
+
+window.location.href="door.html";
+
+
+},1500);
+
+
+
+},700);
+
+
+
+}
+
+
+
+</script>
+
+
+</body>
+</html>
